@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tiny Putt Daily</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px;
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f4f1e8; color: #1d2a1a;
+  }
+  main { max-width: 430px; margin: 0 auto; }
+  h1 { font-size: 30px; margin: 6px 0 2px; }
+  h2 { font-size: 22px; margin: 14px 0 6px; }
+  p { font-size: 17px; line-height: 1.4; }
+  .hook { font-size: 19px; font-weight: 600; }
+  button {
+    display: block; width: 100%;
+    font-size: 19px; font-weight: 600;
+    padding: 14px 12px; margin: 8px 0;
+    border: 2px solid #2c7a3a; border-radius: 12px;
+    background: #ffffff; color: #1d2a1a;
+    cursor: pointer;
+  }
+  button.primary { background: #2c7a3a; color: #ffffff; font-size: 21px; padding: 16px 12px; }
+  button:active { transform: scale(0.99); }
+  .row { display: flex; gap: 8px; }
+  .row button { flex: 1; }
+  #ad-box {
+    border: 2px dashed #999; border-radius: 10px;
+    padding: 14px; text-align: center; color: #555;
+    font-size: 15px; margin: 12px 0; background: #fffdf4;
+  }
+  #month-chart {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 4px;
+  }
+  #month-chart .cell {
+    border: 1px solid #c9c2ae; border-radius: 6px;
+    font-size: 13px; text-align: center; padding: 5px 0; background: #ffffff;
+  }
+  #month-chart .cell.done { background: #cdeacb; border-color: #2c7a3a; font-weight: 700; }
+  #month-chart .cell.today { outline: 2px solid #d23b2e; }
+  #cv {
+    width: 100%; max-width: 400px; height: auto;
+    display: block; margin: 0 auto;
+    border-radius: 10px; touch-action: none;
+  }
+  #power-bar {
+    height: 16px; border: 2px solid #2c7a3a; border-radius: 8px;
+    overflow: hidden; background: #ffffff; margin: 8px 0;
+  }
+  #power-fill { height: 100%; width: 0%; background: #d23b2e; }
+  #game-msg { min-height: 24px; font-size: 17px; }
+  .stats { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; margin: 6px 0; }
+  #share-cv { width: 100%; max-width: 400px; height: auto; display: block; border-radius: 10px; margin: 8px 0; }
+  details { font-size: 16px; margin: 10px 0; }
+  summary { font-size: 18px; font-weight: 600; cursor: pointer; }
+  .small { font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- HOME -->
+  <section id="screen-home">
+    <h1>Tiny Putt Daily</h1>
+    <p class="hook">One mini-golf hole a day — drag, putt, sink it in 3 shots or less.</p>
+    <p id="today-label">Today's hole</p>
+    <button id="play-daily-btn" class="primary">Play today's hole</button>
+
+    <h2>Practice</h2>
+    <div class="row">
+      <button id="practice-open-btn">Open green</button>
+      <button id="practice-walled-btn">Walled green</button>
+      <button id="practice-tight-btn">Tight green</button>
+    </div>
+
+    <h2>This month</h2>
+    <div id="month-chart"></div>
+    <p class="small">Green days are sunk. The number is your best shot count that day. Missing a day loses nothing.</p>
+
+    <details>
+      <summary>How to play</summary>
+      <p>Drag back, aim, let go. Slower putts drop. Fast putts lip out.</p>
+      <p>Drag back from the ball to set aim and power — the dashed line and the red power bar show your plan — then let go to putt. The ball rolls, slows, and bounces off walls. It drops only when it reaches the cup slowly. Restart is free, as often as you like. Each hole has 2 free hints.</p>
+    </details>
+
+    <div id="ad-box">Ad placeholder — Google AdMob at store stage</div>
+    <button id="remove-ads-btn">Remove ads — $4.99, coming later</button>
+    <p class="small">Version 1 test build. No real ads, no real payments, nothing is charged. Progress is saved on this device only.</p>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" style="display:none">
+    <h2 id="game-title">Today's hole</h2>
+    <canvas id="cv" width="400" height="560"></canvas>
+    <div id="power-bar"><div id="power-fill"></div></div>
+    <div class="stats">
+      <span id="shots-label">Shots: 0</span>
+      <span id="hints-label">Hints left: 2</span>
+    </div>
+    <p id="game-msg"></p>
+    <div class="row">
+      <button id="hint-btn">Hint</button>
+      <button id="restart-btn">Restart hole</button>
+    </div>
+    <button id="back-btn">Back to home</button>
+
+    <div id="end-panel" style="display:none">
+      <h2>You sank it!</h2>
+      <canvas id="share-cv" width="400" height="280"></canvas>
+      <p id="share-text"></p>
+      <button id="share-btn" class="primary">Share today's score card</button>
+      <button id="home-btn">Home</button>
+    </div>
+  </section>
+
+</main>
+<script src="game.js"></script>
+</body>
+</html>
